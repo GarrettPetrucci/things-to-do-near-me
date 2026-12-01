@@ -1,0 +1,95 @@
+.category-artwork {
+  --paper: #e4eee6;
+  --ink: #284b3b;
+  --wash: #c4ddcc;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: 0 clamp(14px, 2.4vw, 26px);
+  color: var(--ink);
+  background: radial-gradient(circle, #fff8 1px, transparent 1.6px) 0 0 / 12px 12px,
+    linear-gradient(112deg, var(--paper) 35%, var(--wash));
+}
+
+.category-artwork[data-theme="music"] { --paper: #ebe8f6; --ink: #463466; --wash: #cfc3e7; }
+.category-artwork[data-theme="comedy"] { --paper: #faecd3; --ink: #654516; --wash: #efd19a; }
+.category-artwork[data-theme="theater"] { --paper: #f4e5ea; --ink: #6b304e; --wash: #e6bdcd; }
+.category-artwork[data-theme="exhibition"] { --paper: #e4ecf5; --ink: #284b6b; --wash: #bacee3; }
+.category-artwork[data-theme="food"] { --paper: #f5e7de; --ink: #743e30; --wash: #ecc1ad; }
+.category-artwork[data-theme="festival"] { --paper: #e2f0ec; --ink: #1d514e; --wash: #b2d8ce; }
+.category-artwork[data-theme="seasonal"] { --paper: #edf1db; --ink: #3c532d; --wash: #ccdba6; }
+.category-artwork[data-theme="workshop"] { --paper: #f6ebda; --ink: #63432c; --wash: #e6c9a1; }
+.category-artwork[data-theme="outdoor"] { --paper: #e5ede0; --ink: #2b513b; --wash: #bed6bb; }
+
+.category-artwork-mark {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: min(94px, 78%);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: 28% 47% 31% 45%;
+  background: color-mix(in srgb, var(--paper) 70%, white);
+  transform: rotate(-12deg);
+}
+
+.category-artwork-mark::before,
+.category-artwork-mark::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.category-artwork-mark::before {
+  inset: -10%;
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+  border-radius: 42% 28% 46% 32%;
+  transform: rotate(26deg);
+}
+
+.category-artwork-mark::after {
+  top: 0;
+  right: -4%;
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.category-artwork-mark svg {
+  width: 48%;
+  height: auto;
+  transform: rotate(12deg);
+}
+
+.category-artwork-caption {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  gap: 4px;
+  width: fit-content;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: .74rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.event-media.compact .category-artwork {
+  grid-template-columns: 1fr;
+  padding: 0;
+}
+
+.event-media.compact .category-artwork-mark {
+  grid-column: 1;
+  width: 46px;
+}
+
+.event-media.compact .category-artwork-caption { display: none; }
+.event-media.detail .category-artwork-mark { width: min(72px, 78%); }

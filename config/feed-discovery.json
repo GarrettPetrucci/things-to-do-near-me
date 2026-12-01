@@ -1,0 +1,12 @@
+{
+  "unseen_threshold": 8,
+  "manual_cooldown_seconds": 900,
+  "automatic_cooldown_seconds": 21600,
+  "empty_automatic_cooldown_seconds": 86400,
+  "timeout_seconds": 180,
+  "max_http_requests": 24,
+  "max_sources": 4,
+  "dynamic_max_candidates": 2,
+  "max_details": 6,
+  "months": 1
+}

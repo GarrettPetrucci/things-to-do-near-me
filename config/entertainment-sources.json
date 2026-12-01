@@ -1,0 +1,12 @@
+{
+ "lookahead_days":365,
+ "sources":[
+  {"key":"nyc_parks","name":"NYC Parks","url":"https://data.cityofnewyork.us/resource/w3wp-dpdi.json","publisher":"nycgovparks.org","category":"retired","enabled":false,"connector":"retired","limitations":"Retired by user; history retained."},
+  {"key":"princeton_public_ical","name":"Princeton University","url":"https://my.princeton.edu/ical/princeton/ical_princeton.ics","publisher":"my.princeton.edu","category":"retired","enabled":false,"connector":"retired","limitations":"Retired by user; history retained."},
+  {"key":"mayo","name":"Mayo Performing Arts Center","url":"https://www.mayoarts.org/events/","publisher":"mayoarts.org","category":"performing_arts","enabled":true,"connector":"mayo","policy_url":"https://www.mayoarts.org/privacy-policy/","max_details":16,"limitations":"Public HTML and robots permitted; linked privacy policy reviewed, no general reuse license asserted. Personal local use. Visible local times used; postponed shows held for review. First 16 linked show pages only."},
+  {"key":"morristown_partnership","name":"Morristown Partnership","url":"https://www.morristown-nj.org/event/","publisher":"morristown-nj.org","category":"community_entertainment","enabled":false,"connector":"unavailable","limitations":"Robots returned 403; no calendar request or bypass."},
+  {"key":"somerset","name":"Visit Somerset NJ","url":"https://visitsomersetnj.org/events/month/","publisher":"visitsomersetnj.org","category":"multi_organizer","enabled":true,"connector":"somerset","policy_url":"https://visitsomersetnj.org/privacy-policy/","months":3,"limitations":"Public JSON-LD and robots permitted; linked privacy policy reviewed, no general reuse license asserted. Personal local use. Current and next two months only. Conflicting dates rejected; unknown locations retained for review."},
+  {"key":"morris_tourism","name":"Morris County Tourism","url":"https://morristourism.org/events/","publisher":"morristourism.org","category":"multi_organizer","enabled":false,"connector":"quality_blocked","limitations":"Accessible, 10-second crawl delay; JSON-LD times conflict with visible times and expired descriptions recur as future events. Held for source-quality review."},
+  {"key":"nj_monthly","name":"New Jersey Monthly","url":"https://njmonthly.com/events/","publisher":"njmonthly.com","category":"statewide_entertainment","enabled":false,"connector":"unavailable","limitations":"Calendar returned 403; no alternate endpoint or bypass."}
+ ]
+}

@@ -1,0 +1,16 @@
+import React,{useState} from 'react';
+import InterestInput from './InterestInput.jsx';
+import Icon from './Icon.jsx';
+import LocationPicker from './LocationPicker.jsx';
+
+export default function Profile({profile,onSave,onHidden,api}){
+ const [form,setForm]=useState(profile.preferences),[saving,setSaving]=useState(false),[error,setError]=useState(''),[done,setDone]=useState(false);
+ async function submit(e){e.preventDefault();setSaving(true);setError('');setDone(false);try{const updated=await onSave({...form,latitude:Number(form.latitude),longitude:Number(form.longitude),radius:Number(form.radius)});setForm(updated.preferences);setDone(true);}catch(e){setError(e.message);}finally{setSaving(false);}}
+ function update(values){setForm({...form,...values});setDone(false);}
+ return <div className="profile-layout"><section className="panel"><div className="section-heading"><Icon name="user"/><div><h2>Your discovery preferences</h2><p>Start nearby. Make it your kind of interesting.</p></div></div>
+ <form onSubmit={submit}><LocationPicker form={form} update={update} api={api}/><label>Preferred radius (miles)<input required type="number" min="0" max="1000" step="0.1" value={form.radius} onChange={e=>update({radius:e.target.value})}/></label>
+ <InterestInput interests={form.interests} onChange={interests=>update({interests})}/>
+ <details className="origin-settings"><summary>Manual coordinate fallback</summary><p className="note">Use only coordinates you have checked. These are recorded as user-confirmed, not independently geocoded.</p><label>Manual location label<input required maxLength="150" value={form.location} onChange={e=>update({location:e.target.value,location_resolution_id:null,location_confirmed:false,manual_location_confirmed:false})}/></label><div className="two-cols"><label>Origin latitude<input required type="number" step="any" min="-90" max="90" value={form.latitude} onChange={e=>update({latitude:e.target.value,location_resolution_id:null,location_confirmed:false,manual_location_confirmed:false})}/></label><label>Origin longitude<input required type="number" step="any" min="-180" max="180" value={form.longitude} onChange={e=>update({longitude:e.target.value,location_resolution_id:null,location_confirmed:false,manual_location_confirmed:false})}/></label></div><label><input type="checkbox" checked={Boolean(form.manual_location_confirmed)} onChange={e=>update({manual_location_confirmed:e.target.checked})}/>I checked this manual label and coordinate pair.</label></details>
+ {error&&<p role="alert" className="error">{error}</p>}{done&&<p role="status" className="success-message">Preferences saved.</p>}<div><button className="primary" disabled={saving}>{saving?'Saving…':'Save preferences'}</button></div></form>
+ </section><aside className="panel profile-aside"><h2>A feed that feels like you</h2><p>Interests guide For You. All Events keeps every qualifying experience available.</p><hr/><h3>Want to see something again?</h3><p>Restore hidden experiences to bring them back to Discover.</p><button onClick={onHidden}>Manage hidden events →</button><hr/><p className="note">Distances are measured in a straight line. Events without reliable coordinates stay out of nearby results. Preferences, Saved, and Plans are kept locally.</p></aside></div>;
+}

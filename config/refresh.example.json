@@ -1,0 +1,6 @@
+{
+  "max_http_requests": 80,
+  "dynamic_max_candidates": 40,
+  "notes": "Routine enabled-source refresh only. No automatic discovery, service startup, or scheduler registration.",
+  "excluded_event_ids": []
+}

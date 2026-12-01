@@ -1,0 +1,65 @@
+import React,{useMemo,useState} from 'react';
+import Plans,{AddToPlan} from './Plans.jsx';
+import MapView from './MapView.jsx';
+import MapBoundary from './MapBoundary.jsx';
+import Profile from './Profile.jsx';
+import SourceAdmin from './SourceAdmin.jsx';
+import {Card,Details} from './EventViews.jsx';
+import Icon from './Icon.jsx';
+import FindMore,{FindMoreButton} from './FindMore.jsx';
+import {venuePhotoKeys} from './EventMedia.jsx';
+import TicketmasterLive,{LiveCard,useTicketmasterPreview} from './TicketmasterLive.jsx';
+import DiscoverGrid from './DiscoverGrid.jsx';
+import useLoadMore from './useLoadMore';
+import {PAGE_SIZE,retainVisible,unifiedFeed} from './unifiedFeed.js';
+
+const shortDate=value=>value?new Date(value+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'Any date';
+export default function AppLayout({screen,view,mapData,profile,filters,feedKey,data,loading,error,detail,planEvent,busy,toast,listView,scrollSentinel,api,today,future,setFilters,setLoading,setView,setRevision,setToast,setPlanEvent,setDetail,navigate,savePreferences,clearNearby,addToPlan,open,action,more,discovery}){
+ const [filtersOpen,setFiltersOpen]=useState(false);
+ const showLive=screen==='discover'&&view==='list';
+ const preview=useTicketmasterPreview(api,profile,filters,showLive);
+ const currentLive=showLive&&data.query_key===feedKey?preview.data:null;
+ const {mode,sort}=filters;
+ const unified=useMemo(()=>unifiedFeed(data.items,currentLive?.items,{mode,sort}),[data.items,currentLive,mode,sort]);
+ const [page,setPage]=useState({key:data.query_key,live:currentLive,items:unified.items,limit:PAGE_SIZE});
+ let limit=page.limit;
+ if(page.key!==data.query_key||page.items!==unified.items){
+  if(page.key!==data.query_key)limit=PAGE_SIZE;
+  else if(page.live!==currentLive&&window.scrollY>0)limit=retainVisible(unified.items,page.items,page.limit);
+  setPage({key:data.query_key,live:currentLive,items:unified.items,limit});
+ }
+ const displayItems=showLive?unified.items.slice(0,limit):data.items;
+ const hasMore=showLive?unified.items.length>limit:data.has_more;
+ const total=showLive?unified.items.length:data.total;
+ const loadNext=()=>setPage(p=>({...p,limit:p.limit+PAGE_SIZE}));
+ const combinedSentinel=useLoadMore(loadNext,showLive&&hasMore&&!loading&&!error&&data.query_key===feedKey,limit);
+ const venuePhotos=venuePhotoKeys(showLive?displayItems.filter(item=>!item.temporary):displayItems);
+ const title={discover:'Go out. Find your thing.',saved:'Your saved experiences',hidden:'Hidden experiences',plans:'Good days start with a plan.',profile:'Make it yours.'}[screen];
+ const subtitle={discover:'Live shows, hands-on workshops, and small adventures close to home.',saved:'The dates you picked, ready when you are.',hidden:'Changed your mind? Restore an experience to see it in Discover again.',plans:'Bring your saved ideas and everyday stops together.',profile:'Choose where you start and what catches your eye.'}[screen];
+ function resetFilters(){setFilters(f=>({q:'',category:'',start:today(),end:future(),radius:profile?.preferences.radius??20,mode:f.mode,sort:f.sort}));}
+ return <><a className="skip-link" href="#main-content">Skip to content</a><header className="site-header"><a className="brand" href="#" onClick={e=>{e.preventDefault();navigate('discover');}}><span className="brand-mark"><Icon name="discover" size={26}/></span><span>Things to do<span className="brand-sub">NEAR ME</span></span></a>
+  <nav aria-label="Main navigation">{[['discover','Discover','discover'],['saved','Saved','bookmark'],['plans','Plans','calendar'],['profile','Profile','user']].map(([key,label,icon])=><button key={key} onClick={()=>navigate(key)} className={screen===key||(key==='profile'&&screen==='hidden')?'active':''} aria-current={screen===key||(key==='profile'&&screen==='hidden')?'page':undefined}><Icon name={icon} size={18}/><span>{label}</span></button>)}</nav><span className="local-tag"><span/>Your local edition</span></header>
+  <main id="main-content" className={showLive?'unified-discover':undefined} tabIndex={-1}><section className="hero"><div><div className="eyebrow">{screen==='discover'?'A little closer. A little more interesting.':screen==='profile'?'Your preferences':'Your nearby possibilities'}</div><h1>{title}</h1><p>{subtitle}</p></div>{screen==='discover'&&<button className="location-context" onClick={()=>navigate('profile')} aria-label="Edit discovery location in Profile"><Icon name="pin"/><span>{profile?.preferences.location||'Mendham, New Jersey'}<small>{filters.radius} mile radius · Edit location</small></span></button>}</section>
+  {screen==='plans'?<Plans api={api} onOpenEvent={open}/>:screen==='profile'?(profile?<><Profile profile={profile} api={api} onSave={savePreferences} onHidden={()=>navigate('hidden')}/><SourceAdmin api={api}/></>:<p role="status">Loading profile…</p>):<>
+   <section className="discovery-controls" aria-label="Browse experiences">
+    {screen==='discover'&&<div className="browse-toolbar"><div className="browse-modes" role="group" aria-label="Browsing mode">{[['for_you','For You'],['all','All Events']].map(([mode,label])=><button key={mode} aria-pressed={filters.mode===mode} className={filters.mode===mode?'primary':''} onClick={()=>setFilters({...filters,mode})}>{mode==='for_you'&&<Icon name="discover" size={16}/>}<span>{label}</span></button>)}</div><div className="view-switch" role="group" aria-label="Discover view">{[['list','List'],['map','Map']].map(([key,label])=><button key={key} aria-pressed={view===key} onClick={()=>{if(key!==view){setLoading(true);setView(key);}}}><Icon name={key} size={17}/><span>{label}</span></button>)}</div></div>}
+    <section className="filters" aria-label="Event filters"><div className="filter-primary"><label className="search-label"><span className="sr-only">Search</span><span className="search-input"><Icon name="search" size={19}/><input type="search" placeholder="Search events, artists, or venues" value={filters.q} onChange={e=>setFilters({...filters,q:e.target.value})}/></span></label><label className="category-label"><span className="sr-only">Category</span><select aria-label="Category" value={filters.category} onChange={e=>setFilters({...filters,category:e.target.value})}><option value="">All categories</option>{[...new Set([...data.categories,...(currentLive?.categories?Object.keys(currentLive.categories):[]),filters.category].filter(Boolean))].map(c=><option key={c} value={c}>{c}</option>)}</select></label>{screen==='discover'&&<button className="filter-toggle" aria-expanded={filtersOpen} aria-controls="advanced-filters" onClick={()=>setFiltersOpen(!filtersOpen)}><Icon name="filters" size={18}/>Dates & distance</button>}</div>
+     {screen==='discover'&&<><div className="filter-expanded" id="advanced-filters" hidden={!filtersOpen}><label>From<input type="date" required value={filters.start} onChange={e=>setFilters({...filters,start:e.target.value})}/></label><label>Through<input type="date" required value={filters.end} onChange={e=>setFilters({...filters,end:e.target.value})}/></label><label>Within (miles)<input type="number" min="0" max="1000" step="0.1" value={filters.radius} onChange={e=>setFilters({...filters,radius:e.target.value})}/></label>{filters.mode==='all'&&<label>Sort<select value={filters.sort} onChange={e=>setFilters({...filters,sort:e.target.value})}><option value="date">Soonest first</option><option value="distance">Nearest first</option><option value="title">Title</option></select></label>}<button className="text-button" onClick={resetFilters}>Reset filters</button></div><div className="filter-summary"><span><Icon name="calendar" size={14}/>{shortDate(filters.start)} – {shortDate(filters.end)}</span><span><Icon name="pin" size={14}/>{filters.radius} mi · straight-line distance</span></div></>}
+    </section>
+   </section>
+   {screen==='discover'&&<FindMore discovery={discovery} api={api} onDetails={open} onPlan={addToPlan} onAction={action} busy={busy}/>}
+   {showLive&&<TicketmasterLive preview={preview}/>}
+   {screen==='discover'&&filters.near_lat!==undefined&&<p className="nearby-banner">Exploring {filters.near_radius} miles around a selected map point, inside your global boundary. <button onClick={clearNearby}>Return to normal discovery</button></p>}
+   {error&&<div role="alert" className="error banner">{error} <button onClick={()=>setRevision(x=>x+1)}>Try again</button></div>}
+   <div className="results-line"><p role="status" aria-live="polite">{loading&&!displayItems.length?'Finding your options...':<><strong>{displayItems.length} experiences {hasMore||currentLive?.complete===false?'shown':'to explore'}</strong>{hasMore&&<span>More available as you scroll</span>}</>}</p>{screen==='hidden'&&<button onClick={()=>navigate('profile')}>Back to Profile</button>}</div>
+   {listView&&!loading&&!(showLive&&preview.busy)&&!displayItems.length&&!error&&<section className="empty"><Icon name={screen==='saved'?'bookmark':'search'} size={30}/><h2>{screen==='saved'?'A good idea is worth saving.':screen==='hidden'?'Nothing hidden. A fresh start.':'No experiences match just yet.'}</h2><p>{screen==='saved'?'Save a date from Discover and find it here.':screen==='hidden'?'Events you hide will appear here for easy restoring.':'Try another date, keyword, or category. Your radius stays as you set it.'}</p>{screen==='saved'?<button className="primary" onClick={()=>navigate('discover')}>Explore nearby</button>:screen==='discover'&&<button onClick={resetFilters}>Reset filters</button>}</section>}
+   {screen==='discover'&&view==='map'?<MapBoundary onList={()=>{setLoading(true);setView('list');}}><MapView data={mapData} origin={profile?{latitude:profile.preferences.latitude,longitude:profile.preferences.longitude}:{latitude:40.76729,longitude:-74.597766}} radius={Number(filters.radius)} nearby={filters.near_lat!==undefined?{latitude:Number(filters.near_lat),longitude:Number(filters.near_lon),radius_miles:Number(filters.near_radius)}:null} loading={loading||mapData?.filterKey!==JSON.stringify(filters)} onExplore={(point,miles)=>setFilters(f=>({...f,near_lat:point.latitude,near_lon:point.longitude,near_radius:miles}))} onClear={clearNearby} onDetails={open} onAction={action} onPlan={addToPlan} busy={busy}/></MapBoundary>:<DiscoverGrid {...{screen,loading,feedKey,live:currentLive,visibleKeys:new Set(displayItems.map(item=>item.key))}}>{loading&&!data.items.length&&!error?<div className="initial-loading" role="status"><span className="loading-dot"/>Loading nearby experiences…</div>:displayItems.map(e=>e.temporary?<LiveCard key={e.key} event={e}/>:<Card liveExtras={unified.extras.get(e.key)} key={e.key} event={e} showVenuePhoto={venuePhotos.has(e.key)} onDetails={open} onAction={action} onPlan={addToPlan} busy={busy===e.key} hiddenScreen={screen==='hidden'}/>)}</DiscoverGrid>}
+   {listView&&<div ref={showLive?combinedSentinel:scrollSentinel} className="scroll-sentinel" aria-hidden="true"/>}{listView&&loading&&data.items.length>0&&<p className="scroll-status" role="status"><span className="loading-dot"/>Loading more experiences…</p>}{listView&&!loading&&!hasMore&&displayItems.length>0&&(screen==='discover'?<section className="feed-end"><h2>You're caught up with the experiences we've found so far.</h2><p>Try Find More, or adjust your dates, category, or radius.</p><div><FindMoreButton discovery={discovery}/><button onClick={()=>{setRevision(x=>x+1);window.scrollTo({top:0});}}>Refresh available results from top</button><button onClick={()=>{setFiltersOpen(true);document.querySelector('.discovery-controls')?.scrollIntoView({block:'start'});}}>Adjust filters</button></div></section>:<p className="scroll-status">You've reached the end of these results.</p>)}{listView&&hasMore&&<div className="load-more"><button onClick={showLive?loadNext:more} disabled={loading}>{loading?'Loading…':'Load more experiences'}</button><p className="note">{displayItems.length} of {total} experiences shown</p></div>}
+   {screen==='discover'&&data.unresolved_groups>0&&<details className="location-note"><summary>{data.unresolved_groups} matching groups have locations awaiting review</summary><p>Unlocated performances are retained in review and excluded from nearby results and map pins.</p></details>}
+  </>}
+  <footer>More good days, closer to home.<span>Check the publisher before you go.</span></footer></main>
+  {toast&&<div className="toast" role="status"><span>{toast.text}</span>{toast.undo&&<button onClick={()=>action(toast.undo,'restore')}>Undo</button>}<button aria-label="Dismiss message" onClick={()=>setToast(null)}><Icon name="close" size={17}/></button></div>}
+  {planEvent&&<AddToPlan key={planEvent.key} event={planEvent} api={api} onClose={message=>{setPlanEvent(null);if(message)setToast({text:message});}} onCreatePlan={()=>{setPlanEvent(null);navigate('plans');}}/>}
+  {detail&&<Details key={detail.key} event={detail} onClose={()=>setDetail(null)} onAction={action} onPlan={addToPlan} busy={busy===detail.key}/>}
+ </>;
+}

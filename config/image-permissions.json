@@ -1,0 +1,156 @@
+{
+  "default": "permission_pending",
+  "reviewed_policies": [
+    {
+      "publisher": "mayoarts.org",
+      "url": "https://www.mayoarts.org/privacy-policy/",
+      "checked_on": "2026-11-17",
+      "result": "No explicit event-image embedding authorization established by the reviewed privacy policy."
+    },
+    {
+      "publisher": "visitsomersetnj.org",
+      "url": "https://visitsomersetnj.org/privacy-policy/",
+      "checked_on": "2026-11-17",
+      "result": "Privacy policy does not establish event-image reuse or embedding authorization."
+    },
+    {
+      "publisher": "visitsomersetnj.org",
+      "url": "https://visitsomersetnj.org/media/",
+      "checked_on": "2026-11-17",
+      "result": "Media overview is not an explicit license for individual organizer event artwork."
+    }
+  ],
+  "approved_images": {
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Judy_Collins_by_Bryan_Ledgard_2.jpg/960px-Judy_Collins_by_Bryan_Ledgard_2.jpg": {
+      "event_url": "https://www.mayoarts.org/shows/judy-collins-sweet-judy-blue-eyes-farewell",
+      "use": "external_embed",
+      "image_type": "performer_photo",
+      "subject_name": "Judy Collins",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:Judy_Collins_by_Bryan_Ledgard_2.jpg",
+      "title": "Judy Collins by Bryan Ledgard 2.jpg",
+      "creator": "Bryan Ledgard",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "attribution": "Judy Collins by Bryan Ledgard 2.jpg — Bryan Ledgard, CC BY 2.0",
+      "changes": "Wikimedia thumbnail resized; display may crop to fit",
+      "display_mode": "cover",
+      "identity_review": "File description and depicted subject identify Judy Collins at Cambridge Folk Festival on 3 August 2008; not the advertised MPAC performance."
+    },
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Darlene_Love_2013.jpg/960px-Darlene_Love_2013.jpg": {
+      "event_url": "https://www.mayoarts.org/shows/darlene-love",
+      "use": "external_embed",
+      "image_type": "performer_photo",
+      "subject_name": "Darlene Love",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:Darlene_Love_2013.jpg",
+      "title": "Darlene Love 2013.jpg",
+      "creator": "Montclair Film Festival / Neil Grabowsky (TTL Studios)",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "attribution": "Darlene Love 2013.jpg - Montclair Film Festival; Neil Grabowsky / TTL Studios; CC BY 2.0",
+      "changes": "Commons file cropped by Stemoc; thumbnail resized. Not the advertised performance.",
+      "display_mode": "contain",
+      "media_kind": "portrait",
+      "identity_review": "Commons description and depicts field identify Darlene Love at Montclair Film Festival, 29 April 2013."
+    }
+  },
+  "approved_venue_photos": [
+    {
+      "venue": {
+        "name": "Brook Arts Center",
+        "address": "10 Hamilton Street, Bound Brook, 08805",
+        "city": "Bound Brook"
+      },
+      "publishers": [
+        "visitsomersetnj.org"
+      ],
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/BROOK_THEATER%2C_BOUND_BROOK%2C_SOMERSET_COUNTY%2C_NJ.jpg/960px-BROOK_THEATER%2C_BOUND_BROOK%2C_SOMERSET_COUNTY%2C_NJ.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:BROOK_THEATER,_BOUND_BROOK,_SOMERSET_COUNTY,_NJ.jpg",
+      "image_type": "venue_photo",
+      "title": "BROOK THEATER, BOUND BROOK, SOMERSET COUNTY, NJ.jpg",
+      "creator": "Jerrye & Roy Klotz, MD",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Jerrye & Roy Klotz, MD",
+      "changes": "Resized by Wikimedia; no crop or other edits",
+      "use": "external_embed",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:BROOK_THEATER,_BOUND_BROOK,_SOMERSET_COUNTY,_NJ.jpg",
+      "display_mode": "contain",
+      "approved_on": "2026-11-17",
+      "identity_review": "Commons file description and visually inspected venue photograph; exact existing venue/address required",
+      "http_evidence": "data/image-evidence/phase3g/photo-http-evidence.json"
+    },
+    {
+      "venue": {
+        "name": "Mayo Performing Arts Center",
+        "address": "100 South Street, Morristown, NJ, 07960",
+        "city": "Morristown"
+      },
+      "publishers": [
+        "mayoarts.org"
+      ],
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Interior_of_Mayo_Performing_Arts_Center_%28MPAC%29_in_Morristown%2C_NJ.jpg/960px-Interior_of_Mayo_Performing_Arts_Center_%28MPAC%29_in_Morristown%2C_NJ.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Mayo_Performing_Arts_Center_(MPAC)_in_Morristown,_NJ.jpg",
+      "image_type": "venue_photo",
+      "title": "Interior of Mayo Performing Arts Center (MPAC) in Morristown, NJ.jpg",
+      "creator": "Magpieturtle",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Magpieturtle",
+      "changes": "Resized by Wikimedia; no crop or other edits",
+      "use": "external_embed",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Mayo_Performing_Arts_Center_(MPAC)_in_Morristown,_NJ.jpg",
+      "display_mode": "contain",
+      "approved_on": "2026-11-17",
+      "identity_review": "Commons file description and visually inspected venue photograph; exact existing venue/address required",
+      "http_evidence": "data/image-evidence/phase3g/photo-http-evidence.json"
+    },
+    {
+      "venue": {
+        "address": "17 von Steuben Lane, South Bound Brook, NJ, 08880",
+        "city": "South Bound Brook",
+        "name": "Abraham Staats House"
+      },
+      "publishers": [
+        "visitsomersetnj.org"
+      ],
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Abraham_Staats_House%2C_NJ%2C_north_view.jpg/960px-Abraham_Staats_House%2C_NJ%2C_north_view.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Abraham_Staats_House,_NJ,_north_view.jpg",
+      "creator": "Zeete",
+      "title": "Abraham Staats House, NJ, north view.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:Abraham_Staats_House,_NJ,_north_view.jpg",
+      "attribution": "Abraham Staats House, NJ, north view.jpg - Zeete, CC BY-SA 3.0",
+      "approved_on": "2026-11-22",
+      "use": "external_embed",
+      "image_type": "venue_photo",
+      "changes": "Wikimedia thumbnail resized; CSS display crop; source under CC BY-SA 3.0",
+      "identity_review": "Commons depicts Staats House in South Bound Brook (NRHP 02001483); exact event venue name, city, and publisher address binding retained. Venue photograph from 8 September 2013, not candlelight event."
+    },
+    {
+      "venue": {
+        "name": "Ross Farm",
+        "address": "135 N Maple Ave, Basking Ridge, NJ, 07920",
+        "city": "Basking Ridge"
+      },
+      "publishers": [
+        "visitsomersetnj.org"
+      ],
+      "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Boudinot-Southard_Farmstead%2C_Bernards_Township%2C_NJ_-_barn_and_carriage_house.jpg/960px-Boudinot-Southard_Farmstead%2C_Bernards_Township%2C_NJ_-_barn_and_carriage_house.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Boudinot-Southard_Farmstead%2C_Bernards_Township%2C_NJ_-_barn_and_carriage_house.jpg",
+      "image_type": "venue_photo",
+      "title": "Boudinot-Southard Farmstead, Bernards Township, NJ - barn and carriage house.jpg",
+      "creator": "Zeete",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Zeete",
+      "changes": "Wikimedia resized the original. Display may crop to fit.",
+      "use": "external_embed",
+      "evidence_url": "https://commons.wikimedia.org/wiki/File:Boudinot-Southard_Farmstead%2C_Bernards_Township%2C_NJ_-_barn_and_carriage_house.jpg",
+      "approved_on": "2026-11-23",
+      "identity_review": "Commons identifies the Boudinot-Southard Farmstead barn and carriage house. Ross Farm officially identifies this same property and 135 North Maple Avenue in Basking Ridge. Historical venue photo.",
+      "metadata_snapshot": "output/phase4c-photo-validation.json",
+      "http_evidence": "output/phase4c-photo-validation.json"
+    }
+  ]
+}
