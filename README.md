@@ -116,3 +116,7 @@ An isolated browser exercised Discover, Details, marker selection, Saved, Plans,
 - The catalog is grouped in memory for local scale. The embedding results describe a small benchmark.
 
 See the [handoff](docs/HANDOFF.md) for the repository boundary and local runtime details.
+
+## License and attribution
+
+Original project code is available under the [MIT License](LICENSE). Third-party dependencies, model weights, map data and tiles, and externally referenced photos retain their respective licenses and attribution requirements. The [image policy configuration](config/image-permissions.json) records creator, source, license, and change information for approved photo references. The portfolio screenshots use fictional records, original category illustrations, and a tile-free map.

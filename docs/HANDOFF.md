@@ -20,4 +20,4 @@ The allowlist in `.gitignore` controls publication. The working catalog, user st
 
 Some earlier diagnostics depend on private snapshots and the historical database. The public suite uses portable fixtures. The legacy venue policy tests now run on synthetic HTML and matching sidecars. Earlier historical body/sidecar drift can still affect private replay of those snapshots. The runtime checks retain their strict hash validation.
 
-The recommended repository name is `things-to-do-near-me`. The release is prepared locally for owner review. MIT is the proposed license for original code, subject to owner approval. Third-party dependencies and externally referenced photos retain their own terms.
+The public release repository is named `things-to-do-near-me`. The owner approved publication and the [MIT License](../LICENSE) for original project code. Third-party dependencies and externally referenced photos retain their own terms.
