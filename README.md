@@ -1,6 +1,6 @@
 # Things to Do Near Me
 
-**A local event-discovery app and a data engineering portfolio project.**
+**A full-stack, data engineering and applied AI project for discovering events and planning local experiences.**
 
 Finding something to do nearby often means checking several calendars, then working out whether the date, venue, and distance are reliable. This app brings eligible experiences into one searchable list and map. You can compare dates, save a specific performance, hide results, and organize an itinerary.
 
@@ -18,6 +18,13 @@ The MVP runs on one computer with one profile. The release demo uses original fi
 | [Event details](docs/screenshots/details.png) | [Interactive map](docs/screenshots/map.png) |
 | [Saved experiences](docs/screenshots/saved.png) | [Plans](docs/screenshots/plans.png) |
 | [Mobile Discover](docs/screenshots/mobile.png) | [Portfolio notes](docs/PORTFOLIO.md) |
+
+## Engineering at a glance
+
+- **Data engineering:** source-specific parsing, incremental PostgreSQL upserts, schema migrations, deduplication and explicit source/location provenance.
+- **Applied AI:** optional local Qwen extraction and summarization, grounded validation, and a documented embedding recommendation benchmark.
+- **Product:** FastAPI, React, Vite and Leaflet for list/map discovery, saved experiences and itineraries.
+- **Verification:** offline replays, synthetic demo data and repeatable tests; the recommendation experiments are not presented as deployed performance.
 
 ## Architecture
 
